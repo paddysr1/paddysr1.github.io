@@ -66,12 +66,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <h1>Padma Sriram<span>Electrical engineering · Boston University</span></h1>
-    <p>I build small hardware things that light up, move and talk to each other: LED games, custom PCBs and the wiring that holds them together. I'm most excited by chip design and the moment a device stops feeling like magic and starts making sense.</p>
+    <p>I'm an electrical engineering student who designs and builds hardware: custom PCBs in Altium, multiplexed LED circuits and the embedded systems that tie them together. I'm working toward a career in chip design and semiconductors, and I'm looking for a summer 2027 internship where I can learn from engineers who do it every day.</p>
     <div class="chips">
       <span class="chip">B.S. Electrical Engineering, GPA 3.7</span>
       <span class="chip">Dean's List, Fall 2025</span>
-      <span class="chip">Madrid, spring 2027</span>
-      <span class="chip">Seeking summer 2027 internships</span>
+      <span class="chip">Studying abroad in Madrid, spring 2027</span>
+      <span class="chip">Seeking summer 2027 hardware internships</span>
     </div>
     <div class="cta"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
   </div>
@@ -97,7 +97,7 @@ ul.pts{padding-left:20px;margin:10px 0}ul.pts li{margin:6px 0}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
 .track::-webkit-scrollbar{display:none}
 .track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column}
-.track img{width:100%;height:clamp(300px,42vw,540px);object-fit:cover;display:block;background:#fff}
+.track img{width:100%;flex:1 1 auto;height:0;min-height:clamp(300px,42vw,540px);object-fit:cover;display:block;background:#fff}
 .track img.fit{object-fit:contain;padding:14px}
 .track figcaption{font-size:14px;padding:10px 16px;color:var(--ink)}
 .gnav{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:0 12px 12px}
@@ -111,6 +111,7 @@ ul.pts{padding-left:20px;margin:10px 0}ul.pts li{margin:6px 0}
 .tabs button[aria-selected=true]{background:var(--card)}
 .tabs button:focus-visible{outline:3px solid var(--accent)}
 .pane{background:var(--card);margin:0 12px 12px;border-radius:0 14px 14px 14px;padding:8px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.pane[hidden]{display:none}
 .pane img{width:100%;display:block;border-radius:8px}
 .pane p{font-size:13.5px;color:var(--soft);margin:8px 6px 2px}
 .small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
@@ -122,10 +123,39 @@ ul.pts{padding-left:20px;margin:10px 0}ul.pts li{margin:6px 0}
 </style>
 <section class="band" id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="lede">Recent hardware work, from a team-built rhythm game to a board that now rides inside a submarine.</p>
+  <p class="lede">Recent hardware work, from PCBs for an underwater ROV to a team-built rhythm game. Each one lists what I personally owned.</p>
   <div class="proj">
 
     <article class="card feature">
+      <div class="txt">
+        <div class="tag">BU UAV Team · Submarine, Power &amp; PCB · Altium Designer</div>
+        <h3>Submarine Ethernet PCB</h3>
+        <p>Our tethered underwater ROV talks to the surface over Ethernet. I designed a small custom board that lands the tether's eight Ethernet wires and brings them out to a standard port, compact enough to sit with the other boards in the hull and protected against water so the link stays reliable.</p>
+        <div class="role"><b>My part:</b> I drew the schematic, chose the Ethernet port, laid out the board in Altium, and stripped and connected all eight wires to it.</div>
+        <ul class="pts">
+          <li>Eight wire pads in T568B order, routed pin-for-pin to a shielded RJ45 jack as matched differential pairs.</li>
+          <li>Connector shield tied to the cable drain through a 1 MΩ resistor and 1 nF capacitor.</li>
+          <li>Also designed the schematic and layout for the submarine's buck converter PCB, now ordered and being assembled into the vehicle.</li>
+          <li>Bench-tested with multimeters and lab power supplies.</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b>2</b><span>PCBs designed for the ROV: Ethernet and buck converter</span></div>
+          <div class="stat"><b>4</b><span>matched differential pairs, T568B</span></div>
+          <div class="stat"><b>2-layer</b><span>board laid out in Altium</span></div>
+        </div>
+        <p class="tag" style="margin-top:16px">The team's goal is a working submarine that can grow into a tool researchers use to study the ocean.</p>
+      </div>
+      <div class="gal alt">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="p-pcb" id="t-pcb">PCB layout</button>
+          <button role="tab" aria-selected="false" aria-controls="p-sch" id="t-sch">Schematic</button>
+        </div>
+        <div class="pane" role="tabpanel" id="p-pcb" aria-labelledby="t-pcb"><img src="img/eth-pcb.svg" alt="Two-layer PCB layout with eight wire pads routed to an RJ45 jack"><p>Two-layer layout: top copper in red, bottom in blue, silkscreen in yellow.</p></div>
+        <div class="pane" role="tabpanel" id="p-sch" aria-labelledby="t-sch" hidden><img src="img/eth-schematic.svg" alt="Schematic connecting eight tether wires to an RJ45 connector with a shield network"><p>Schematic: J1 tether pads to J2 RJ45, with the shield network.</p></div>
+      </div>
+    </article>
+
+    <article class="card feature flip">
       <div class="txt">
         <div class="tag">Team of 4 · Arduino Mega · Fall 2026</div>
         <h3>PianoPlay: an LED piano tiles game</h3>
@@ -133,9 +163,9 @@ ul.pts{padding-left:20px;margin:10px 0}ul.pts li{margin:6px 0}
         <div class="role"><b>My part:</b> I designed the circuit wiring: the multiplexed LED matrix with 2N2222 transistor row drivers, the servo, the vibration motor driver with its flyback diode, and the buzzer.</div>
         <ul class="pts">
           <li>Multiplexed 24 LEDs onto 10 Arduino pins, scanning one row every 2 ms so the board looks steady.</li>
-          <li>Swapped a motor that tested at 6,790 RPM for one rated at 12,000 RPM, near the 200 Hz frequency skin feels best.</li>
-          <li>Sized a DS3218 servo at 7.9× the torque needed and gave it its own 9 V supply after the Mega couldn't power it alongside the electronics.</li>
-          <li>Routed about 125 jumper runs from the base up into the lid, then soldered the loose connections.</li>
+          <li>Replaced a vibration motor that tested at 6,790 RPM (~113 Hz) with a 12,000 RPM (200 Hz) motor, matching the frequency skin is most sensitive to.</li>
+          <li>Sized a DS3218 servo at 7.9× the required torque, then moved it to a dedicated 9 V supply when the Mega couldn't power it alongside the rest of the electronics.</li>
+          <li>Routed about 125 jumper runs from the base up into the moving lid, and replaced loose jumper connections with soldered joints.</li>
         </ul>
         <div class="stats">
           <div class="stat"><b>117°</b><span>lid opens in under 2 s</span></div>
@@ -154,30 +184,6 @@ ul.pts{padding-left:20px;margin:10px 0}ul.pts li{margin:6px 0}
           <figure><img class="fit" src="img/pianoplay-glassbox.jpg" alt="Glass box diagram of the game's functions and energy and signal flows"><figcaption>Glass box diagram of every function and its energy, signal and human flows.</figcaption></figure>
         </div>
         <div class="gnav"><button type="button" data-prev aria-label="Previous photo">‹</button><div class="dots"></div><button type="button" data-next aria-label="Next photo">›</button></div>
-      </div>
-    </article>
-
-    <article class="card feature flip">
-      <div class="txt">
-        <div class="tag">BU UAV Team · Submarine, Power &amp; PCB · Altium Designer</div>
-        <h3>Submarine Ethernet PCB</h3>
-        <p>Our tethered underwater ROV talks to the surface over Ethernet. I designed a small custom board that lands the tether's eight Ethernet wires and brings them out to a standard port, compact enough to sit with the other boards in the hull and protected against water so the link stays reliable.</p>
-        <div class="role"><b>My part:</b> I drew the schematic, chose the Ethernet port, laid out the board in Altium, and stripped and connected all eight wires to it.</div>
-        <ul class="pts">
-          <li>Eight wire pads in T568B order, routed pin-for-pin to a shielded RJ45 jack as matched differential pairs.</li>
-          <li>Connector shield tied to the cable drain through a 1 MΩ resistor and 1 nF capacitor.</li>
-          <li>Also designed the schematic and layout for the submarine's buck converter PCB, now ordered and being assembled into the vehicle.</li>
-          <li>Bench-tested with multimeters and lab power supplies.</li>
-        </ul>
-        <p class="tag">The team's goal is a working submarine that can grow into a tool researchers use to study the ocean.</p>
-      </div>
-      <div class="gal alt">
-        <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" aria-controls="p-pcb" id="t-pcb">PCB layout</button>
-          <button role="tab" aria-selected="false" aria-controls="p-sch" id="t-sch">Schematic</button>
-        </div>
-        <div class="pane" role="tabpanel" id="p-pcb" aria-labelledby="t-pcb"><img src="img/eth-pcb.svg" alt="Two-layer PCB layout with eight wire pads routed to an RJ45 jack"><p>Two-layer layout: top copper in red, bottom in blue, silkscreen in yellow.</p></div>
-        <div class="pane" role="tabpanel" id="p-sch" aria-labelledby="t-sch" hidden><img src="img/eth-schematic.svg" alt="Schematic connecting eight tether wires to an RJ45 connector with a shield network"><p>Schematic: J1 tether pads to J2 RJ45, with the shield network.</p></div>
       </div>
     </article>
 
@@ -246,15 +252,10 @@ ul.pts{padding-left:20px;margin:10px 0}ul.pts li{margin:6px 0}
       <h3>Study abroad · ICAI, Universidad Pontificia Comillas, Madrid</h3>
       <p>Circuits, differential equations, thermal and quantum physics, and Spanish, taken in Madrid through BU.</p>
     </div>
-    <div class="item">
+    <div class="item" style="grid-column:1/-1">
       <div class="when">Summer 2026</div>
       <h3>Summer Camp Counselor · Princeton University</h3>
-      <p>Led and looked after groups of campers through daily activities, keeping things organized, safe and fun.</p>
-    </div>
-    <div class="item">
-      <div class="when">Summer 2026</div>
-      <h3>Industry conversations in California</h3>
-      <p>Toured engineering offices and talked with engineers at Raytheon, AMD, NVIDIA and Micron, which sharpened my interest in semiconductors and hardware startups.</p>
+      <p>Responsible for groups of campers through full days of activities: planning ahead, keeping everyone safe and on schedule, and working as part of a counselor team.</p>
     </div>
   </div>
 </div></section>
@@ -311,13 +312,14 @@ footer{text-align:center;font-size:13.5px;color:var(--soft);padding:22px}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <div>
-    <h2>Let's build something</h2>
-    <p>I'm looking for a summer 2027 internship in chip design, hardware or electrical engineering, in Boston, New York, California or Oregon, and open to other places too. I'd love to hear from you.</p>
+    <h2>Get in touch</h2>
+    <p>I'm looking for a summer 2027 internship in chip design, semiconductors or hardware engineering, and I'm happy to relocate. Email is the fastest way to reach me, including while I'm in Madrid from January to May.</p>
   </div>
   <div class="clinks">
     <a id="c-email" href="mailto:paddysri@bu.edu"><span>paddysri@bu.edu</span><small>BU email</small></a>
     <a id="c-email2" href="mailto:padmasriram101@gmail.com"><span>padmasriram101@gmail.com</span><small>Personal email</small></a>
     <a id="c-li" href="https://www.linkedin.com/in/padma-sriram-417463309"><span>linkedin.com/in/padma-sriram-417463309</span><small>LinkedIn</small></a>
+    <a id="c-gh" href="https://github.com/paddysr1"><span>github.com/paddysr1</span><small>GitHub</small></a>
     <div><span>Based in</span><small>Boston, MA · Princeton, NJ</small></div>
   </div>
 </div></section>
